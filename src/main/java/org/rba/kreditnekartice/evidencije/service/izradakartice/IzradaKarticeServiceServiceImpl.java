@@ -1,6 +1,7 @@
 package org.rba.kreditnekartice.evidencije.service.izradakartice;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.rba.kreditnekartice.evidencije.config.AppProperties;
 import org.rba.kreditnekartice.evidencije.request.IzradaKarticeRequest;
 import org.rba.kreditnekartice.evidencije.response.GreskaResponse;
 import org.rba.kreditnekartice.evidencije.response.IzradaKarticeResponse;
@@ -19,9 +20,11 @@ public class IzradaKarticeServiceServiceImpl implements IzradaKarticeService {
   private static final Logger log = LoggerFactory.getLogger(IzradaKarticeServiceServiceImpl.class);
 
   private final RestTemplate restTemplate;
+  private final AppProperties appProperties;
 
-  public IzradaKarticeServiceServiceImpl(RestTemplateBuilder builder) {
+  public IzradaKarticeServiceServiceImpl(RestTemplateBuilder builder, AppProperties appProperties) {
     this.restTemplate = builder.build();
+    this.appProperties = appProperties;
   }
 
   public IzradaKarticeResponse posaljiZahtjev(KlijentResponse klijent) {
@@ -32,7 +35,7 @@ public class IzradaKarticeServiceServiceImpl implements IzradaKarticeService {
             klijent.getStatusKartice().opis(),
             klijent.getOib());
 
-    String url = "https://api.something.com/v1/api/v1/card-request";
+    String url = appProperties.servisi().izradaKarticaServiceUrl();
 
     try {
       var response = restTemplate.postForEntity(url, request, IzradaKarticeResponse.class);

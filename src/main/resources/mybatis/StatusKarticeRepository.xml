@@ -24,4 +24,22 @@
     FROM status_kartice sk
     WHERE sk.sifra = #{sifra}
   </select>
+
+  <insert id="kreiraj">
+    INSERT INTO status_kartice (sifra, opis,
+                                vrijeme_unosa, vrijeme_promjene, korisnik_id)
+    VALUES (#{sifra},
+            #{opis},
+            #{vrijemeUnosa},
+            #{vrijemePromjene},
+            #{korisnikId})
+  </insert>
+
+  <update id="promijeni">
+    UPDATE status_kartice
+      SET opis = #{opis},
+          vrijeme_promjene = #{vrijemePromjene},
+          korisnik_id = #{korisnikId}
+    WHERE sifra = #{sifra}
+  </update>
 </mapper>

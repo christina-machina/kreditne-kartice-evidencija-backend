@@ -8,4 +8,8 @@ public interface StatusKarticeRepository {
   StatusKartice dohvati(Long id);
 
   StatusKartice dohvatiZaSifru(String sifra);
+
+  void kreiraj(StatusKartice statusKartice);
+
+  void promjeni(StatusKartice statusKartice);
 }

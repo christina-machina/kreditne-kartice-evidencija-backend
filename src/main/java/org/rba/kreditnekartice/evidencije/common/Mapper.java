@@ -3,10 +3,11 @@ package org.rba.kreditnekartice.evidencije.common;
 import static org.rba.kreditnekartice.evidencije.common.Konstante.KORISNIK_ID;
 
 import java.time.LocalDateTime;
-import java.util.Collections;
+import java.util.ArrayList;
 import org.rba.kreditnekartice.evidencije.model.Klijent;
 import org.rba.kreditnekartice.evidencije.model.SifraOpis;
 import org.rba.kreditnekartice.evidencije.model.StatusKartice;
+import org.rba.kreditnekartice.evidencije.model.StatusKarticeDogadaj;
 import org.rba.kreditnekartice.evidencije.request.KlijentRequest;
 import org.rba.kreditnekartice.evidencije.response.KlijentResponse;
 
@@ -32,6 +33,18 @@ public final class Mapper {
         klijent.getIme(),
         klijent.getPrezime(),
         new SifraOpis(statusKartice.getSifra(), statusKartice.getOpis()),
-        Collections.emptyList());
+        new ArrayList<>());
+  }
+
+  public static StatusKartice mapToStatusKartice(StatusKarticeDogadaj dogadaj) {
+    var vrijemePromjene = LocalDateTime.now();
+    return new StatusKartice(
+        dogadaj.statusSifra(), dogadaj.statusOpis(), vrijemePromjene, vrijemePromjene, KORISNIK_ID);
+  }
+
+  public static void mapToStatusKartice(StatusKarticeDogadaj dogadaj, StatusKartice postojeci) {
+    postojeci.setOpis(dogadaj.statusOpis());
+    postojeci.setVrijemePromjene(LocalDateTime.now());
+    postojeci.setKorisnikId(KORISNIK_ID);
   }
 }
