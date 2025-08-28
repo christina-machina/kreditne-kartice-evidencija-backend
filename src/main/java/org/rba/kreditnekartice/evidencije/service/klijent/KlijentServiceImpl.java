@@ -14,6 +14,7 @@ import org.rba.kreditnekartice.evidencije.repository.KlijentRepository;
 import org.rba.kreditnekartice.evidencije.request.KlijentRequest;
 import org.rba.kreditnekartice.evidencije.response.KlijentResponse;
 import org.rba.kreditnekartice.evidencije.response.OsnovniResponse;
+import org.rba.kreditnekartice.evidencije.service.izradakartice.IzradaKarticeService;
 import org.rba.kreditnekartice.evidencije.service.statuskartice.StatusKarticeService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,11 +28,15 @@ public class KlijentServiceImpl implements KlijentService {
 
   private final StatusKarticeService statusKarticeService;
   private final KlijentRepository klijentRepository;
+  private final IzradaKarticeService izradaKarticeService;
 
   public KlijentServiceImpl(
-      StatusKarticeService statusKarticeService, KlijentRepository klijentRepository) {
+      StatusKarticeService statusKarticeService,
+      KlijentRepository klijentRepository,
+      IzradaKarticeService izradaKarticeService) {
     this.statusKarticeService = statusKarticeService;
     this.klijentRepository = klijentRepository;
+    this.izradaKarticeService = izradaKarticeService;
   }
 
   @Override
@@ -66,7 +71,13 @@ public class KlijentServiceImpl implements KlijentService {
     }
 
     var statusKartice = statusKarticeService.dohvati(klijent.getStatusKarticeId());
-    return mapToKlijentResponse(klijent, statusKartice);
+    var klijentResponse = mapToKlijentResponse(klijent, statusKartice);
+
+    var izradaKarticeResponse = izradaKarticeService.posaljiZahtjev(klijentResponse);
+    // ako uspješan odgovor vraća odgovarajuću poruku
+    klijentResponse.getPoruke().add(Poruka.uspjeh(izradaKarticeResponse.message()));
+
+    return klijentResponse;
   }
 
   @Override
