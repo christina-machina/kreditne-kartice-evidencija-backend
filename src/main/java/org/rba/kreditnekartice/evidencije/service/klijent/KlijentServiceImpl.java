@@ -1,7 +1,9 @@
 package org.rba.kreditnekartice.evidencije.service.klijent;
 
 import static org.rba.kreditnekartice.evidencije.common.Mapper.mapToKlijent;
+import static org.rba.kreditnekartice.evidencije.common.Mapper.mapToKlijentResponse;
 import static org.rba.kreditnekartice.evidencije.common.Validator.validirajKlijenta;
+import static org.rba.kreditnekartice.evidencije.common.Validator.validirajOib;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -51,7 +53,20 @@ public class KlijentServiceImpl implements KlijentService {
 
   @Override
   public KlijentResponse pretrazi(String oib) {
-    return null;
+    List<Poruka> poruke = new ArrayList<>();
+    validirajOib(oib, poruke);
+    if (!poruke.isEmpty()) {
+      return new KlijentResponse(poruke);
+    }
+
+    var klijent = klijentRepository.pretraziZaoib(oib);
+    if (klijent == null) {
+      return new KlijentResponse(
+          Collections.singletonList(Poruka.greska(VrstaPoruke.NEMA_REZULTATA.getOpis())));
+    }
+
+    var statusKartice = statusKarticeService.dohvati(klijent.getStatusKarticeId());
+    return mapToKlijentResponse(klijent, statusKartice);
   }
 
   @Override

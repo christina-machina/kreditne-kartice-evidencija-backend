@@ -3,9 +3,12 @@ package org.rba.kreditnekartice.evidencije.common;
 import static org.rba.kreditnekartice.evidencije.common.Konstante.KORISNIK_ID;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import org.rba.kreditnekartice.evidencije.model.Klijent;
+import org.rba.kreditnekartice.evidencije.model.SifraOpis;
 import org.rba.kreditnekartice.evidencije.model.StatusKartice;
 import org.rba.kreditnekartice.evidencije.request.KlijentRequest;
+import org.rba.kreditnekartice.evidencije.response.KlijentResponse;
 
 public final class Mapper {
   private Mapper() {}
@@ -20,5 +23,15 @@ public final class Mapper {
         vrijemeUnosa,
         vrijemeUnosa,
         KORISNIK_ID);
+  }
+
+  public static KlijentResponse mapToKlijentResponse(Klijent klijent, StatusKartice statusKartice) {
+    return new KlijentResponse(
+        klijent.getId(),
+        klijent.getOib(),
+        klijent.getIme(),
+        klijent.getPrezime(),
+        new SifraOpis(statusKartice.getSifra(), statusKartice.getOpis()),
+        Collections.emptyList());
   }
 }

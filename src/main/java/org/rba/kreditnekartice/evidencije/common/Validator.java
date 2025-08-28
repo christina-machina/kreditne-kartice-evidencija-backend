@@ -18,13 +18,7 @@ public class Validator {
   private Validator() {}
 
   public static void validirajKlijenta(KlijentRequest request, List<Poruka> poruke) {
-    if (ObjectUtils.isEmpty(request.oib())) {
-      poruke.add(Poruka.greska(VrstaPoruke.PODATAK_OBAVEZAN.getOpis(), OIB));
-    }
-
-    if (!ObjectUtils.isEmpty(request.oib()) && request.oib().length() != 11) {
-      poruke.add(Poruka.greska(VrstaPoruke.NEISPRAVNA_DULJINA_OIB.getOpis(), OIB));
-    }
+    validirajOib(request.oib(), poruke);
 
     if (ObjectUtils.isEmpty(request.ime())) {
       poruke.add(Poruka.greska(VrstaPoruke.PODATAK_OBAVEZAN.getOpis(), IME));
@@ -35,6 +29,16 @@ public class Validator {
     }
     if (ObjectUtils.isEmpty(request.statusKarticeSifra())) {
       poruke.add(Poruka.greska(VrstaPoruke.PODATAK_OBAVEZAN.getOpis(), STATUS_KARTICE_SIFRA));
+    }
+  }
+
+  public static void validirajOib(String oib, List<Poruka> poruke) {
+    if (ObjectUtils.isEmpty(oib)) {
+      poruke.add(Poruka.greska(VrstaPoruke.PODATAK_OBAVEZAN.getOpis(), OIB));
+    }
+
+    if (!ObjectUtils.isEmpty(oib) && oib.length() != 11) {
+      poruke.add(Poruka.greska(VrstaPoruke.NEISPRAVNA_DULJINA_OIB.getOpis(), OIB));
     }
   }
 }
