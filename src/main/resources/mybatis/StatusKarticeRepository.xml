@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.rba.kreditnekartice.evidencije.repository.StatusKarticeRepository">
+  <resultMap id="statusKarticeResultMap"
+    type="org.rba.kreditnekartice.evidencije.model.StatusKartice">
+    <id property="id"                  column="id"/>
+    <result property="sifra"           column="sifra"/>
+    <result property="opis"            column="opis"/>
+    <result property="vrijemeUnosa"    column="vrijeme_unosa"/>
+    <result property="vrijemePromjene" column="vrijeme_promjene"/>
+    <result property="korisnikId"      column="korisnik_id"/>
+  </resultMap>
+
+  <select id="dohvatiZaSifru" resultMap="statusKarticeResultMap">
+    SELECT sk.id
+    FROM status_kartice sk
+    WHERE sk.sifra = #{sifra}
+  </select>
+</mapper>
