@@ -7,7 +7,7 @@
     <result property="oib"                 column="oib"/>
     <result property="ime"                 column="ime"/>
     <result property="prezime"             column="prezime"/>
-    <result property="status_kartice"      column="status_kartice"/>
+    <result property="statusKarticeId"     column="status_kartice_id"/>
     <result property="vrijemeUnosa"        column="vrijeme_unosa"/>
     <result property="vrijemePromjene"     column="vrijeme_promjene"/>
     <result property="korisnikId"          column="korisnik_id"/>
@@ -18,7 +18,7 @@
     ${alias}.oib,
     ${alias}.ime,
     ${alias}.prezime,
-    ${alias}.status_kartice
+    ${alias}.status_kartice_id
   </sql>
 
   <insert id="kreiraj" useGeneratedKeys="true" keyProperty="id">
