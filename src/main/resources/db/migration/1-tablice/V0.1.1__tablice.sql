@@ -15,7 +15,7 @@ CREATE TABLE KLIJENT
     OIB               CHAR(11)                            NOT NULL,
     IME               VARCHAR(256)                        NOT NULL,
     PREZIME           VARCHAR(256)                        NOT NULL,
-    STATUS_KARTICE_ID INTEGER                             NOT NULL,
+    STATUS_KARTICE_ID BIGINT                              NOT NULL,
     VRIJEME_UNOSA     TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
     VRIJEME_PROMJENE  TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
     KORISNIK_ID       BIGINT    DEFAULT -1                NOT NULL,
