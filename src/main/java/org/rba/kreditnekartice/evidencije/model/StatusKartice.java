@@ -13,4 +13,12 @@ public class StatusKartice {
   public Long getId() {
     return id;
   }
+
+  public String getSifra() {
+    return sifra;
+  }
+
+  public String getOpis() {
+    return opis;
+  }
 }

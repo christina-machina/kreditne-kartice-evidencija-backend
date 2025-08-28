@@ -12,6 +12,8 @@ public class Klijent {
   private LocalDateTime vrijemePromjene;
   private Long korisnikId;
 
+  public Klijent() {}
+
   public Klijent(
       String oib,
       String ime,
@@ -31,5 +33,21 @@ public class Klijent {
 
   public Long getId() {
     return id;
+  }
+
+  public String getOib() {
+    return oib;
+  }
+
+  public String getIme() {
+    return ime;
+  }
+
+  public String getPrezime() {
+    return prezime;
+  }
+
+  public Long getStatusKarticeId() {
+    return statusKarticeId;
   }
 }
