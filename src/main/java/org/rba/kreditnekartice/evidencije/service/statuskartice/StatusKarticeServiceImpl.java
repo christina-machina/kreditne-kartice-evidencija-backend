@@ -13,6 +13,15 @@ public class StatusKarticeServiceImpl implements StatusKarticeService {
   }
 
   @Override
+  public StatusKartice dohvati(Long id) {
+    if (id == null) {
+      throw new IllegalArgumentException("Id statusa kartice je NULL. ");
+    }
+
+    return statusKarticeRepository.dohvati(id);
+  }
+
+  @Override
   public StatusKartice dohvatiZaSifru(String sifra) {
     if (sifra == null) {
       throw new IllegalArgumentException("Šifra statusa kartice je NULL. ");

@@ -5,13 +5,19 @@
 <mapper namespace="org.rba.kreditnekartice.evidencije.repository.StatusKarticeRepository">
   <resultMap id="statusKarticeResultMap"
     type="org.rba.kreditnekartice.evidencije.model.StatusKartice">
-    <id property="id"                  column="id"/>
+    <id     property="id"              column="id"/>
     <result property="sifra"           column="sifra"/>
     <result property="opis"            column="opis"/>
     <result property="vrijemeUnosa"    column="vrijeme_unosa"/>
     <result property="vrijemePromjene" column="vrijeme_promjene"/>
     <result property="korisnikId"      column="korisnik_id"/>
   </resultMap>
+
+  <select id="dohvati" resultMap="statusKarticeResultMap">
+    SELECT sk.sifra, sk.opis
+      FROM status_kartice sk
+     WHERE sk.id = #{id}
+  </select>
 
   <select id="dohvatiZaSifru" resultMap="statusKarticeResultMap">
     SELECT sk.id

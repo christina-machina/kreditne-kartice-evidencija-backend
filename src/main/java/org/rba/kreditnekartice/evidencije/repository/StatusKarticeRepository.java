@@ -5,5 +5,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface StatusKarticeRepository {
+  StatusKartice dohvati(Long id);
+
   StatusKartice dohvatiZaSifru(String sifra);
 }
