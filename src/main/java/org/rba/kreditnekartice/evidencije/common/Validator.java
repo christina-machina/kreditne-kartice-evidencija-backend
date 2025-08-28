@@ -1,6 +1,7 @@
 package org.rba.kreditnekartice.evidencije.common;
 
 import java.util.List;
+import org.rba.kreditnekartice.evidencije.model.Klijent;
 import org.rba.kreditnekartice.evidencije.model.Poruka;
 import org.rba.kreditnekartice.evidencije.model.VrstaPoruke;
 import org.rba.kreditnekartice.evidencije.request.KlijentRequest;
@@ -17,7 +18,11 @@ public class Validator {
 
   private Validator() {}
 
-  public static void validirajKlijenta(KlijentRequest request, List<Poruka> poruke) {
+  public static void validirajKlijenta(
+      KlijentRequest request, Klijent klijent, List<Poruka> poruke) {
+    if (klijent != null) {
+      poruke.add(Poruka.greska(VrstaPoruke.DUPLI_ZAPIS.getOpis(), OIB));
+    }
     validirajOib(request.oib(), poruke);
 
     if (ObjectUtils.isEmpty(request.ime())) {

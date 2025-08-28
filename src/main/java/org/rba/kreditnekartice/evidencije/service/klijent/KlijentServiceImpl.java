@@ -37,7 +37,8 @@ public class KlijentServiceImpl implements KlijentService {
   @Override
   public OsnovniResponse kreiraj(KlijentRequest request) {
     List<Poruka> poruke = new ArrayList<>();
-    validirajKlijenta(request, poruke);
+    var klijentBaza = klijentRepository.pretraziZaoib(request.oib());
+    validirajKlijenta(request, klijentBaza, poruke);
     if (!poruke.isEmpty()) {
       return new OsnovniResponse(poruke);
     }
