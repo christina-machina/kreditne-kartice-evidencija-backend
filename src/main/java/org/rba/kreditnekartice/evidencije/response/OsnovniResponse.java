@@ -13,6 +13,10 @@ public class OsnovniResponse {
     this.poruke = poruke;
   }
 
+  public OsnovniResponse(Poruka poruka) {
+    this.poruke = poruka != null ? List.of(poruka) : null;
+  }
+
   public List<Poruka> getPoruke() {
     return poruke;
   }

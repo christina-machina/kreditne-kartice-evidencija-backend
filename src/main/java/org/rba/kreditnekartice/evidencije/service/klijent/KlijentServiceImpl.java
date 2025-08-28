@@ -46,10 +46,9 @@ public class KlijentServiceImpl implements KlijentService {
     var statusKartice = statusKarticeService.dohvatiZaSifru(request.statusKarticeSifra());
     var klijent = mapToKlijent(request, statusKartice);
     klijentRepository.kreiraj(klijent);
-    log.info("Uspješno kreiran novi klijent s id: {}", klijent.getId());
+    log.info("Uspješno kreiran klijent s OIB: {}", klijent.getOib());
 
-    return new OsnovniResponse(
-        Collections.singletonList(Poruka.uspjeh(VrstaPoruke.USPJESNO_KREIRAN_KLIJENT.getOpis())));
+    return new OsnovniResponse(Poruka.uspjeh(VrstaPoruke.KREIRANJE_USPJEH.getOpis()));
   }
 
   @Override
@@ -72,6 +71,8 @@ public class KlijentServiceImpl implements KlijentService {
 
   @Override
   public OsnovniResponse obrisi(String oib) {
-    return null;
+    klijentRepository.obrisiZaOib(oib);
+    log.info("Uspješno obrisan klijent s OIB: {}", oib);
+    return new OsnovniResponse(Poruka.uspjeh(VrstaPoruke.BRISANJE_USPJEH.getOpis()));
   }
 }
