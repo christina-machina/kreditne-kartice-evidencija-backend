@@ -1,7 +1,7 @@
 INSERT INTO STATUS_KARTICE (SIFRA, OPIS)
-VALUES ('1', 'Approved'),
-       ('2', 'Pending'),
-       ('3', 'Rejected');
+VALUES ('1', 'Odobreno'),
+       ('2', 'Na čekanju'),
+       ('3', 'Odbijeno');
 
 
 INSERT INTO klijent (oib, ime, prezime, status_kartice_id)
