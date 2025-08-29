@@ -1,5 +1,6 @@
 package org.rba.kreditnekartice.evidencije.repository;
 
+import java.util.List;
 import org.rba.kreditnekartice.evidencije.model.StatusKartice;
 import org.springframework.stereotype.Repository;
 
@@ -12,4 +13,6 @@ public interface StatusKarticeRepository {
   void kreiraj(StatusKartice statusKartice);
 
   void promjeni(StatusKartice statusKartice);
+
+  List<StatusKartice> dohvatiSve();
 }

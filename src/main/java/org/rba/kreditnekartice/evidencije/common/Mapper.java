@@ -47,4 +47,8 @@ public final class Mapper {
     postojeci.setVrijemePromjene(LocalDateTime.now());
     postojeci.setKorisnikId(KORISNIK_ID);
   }
+
+  public static SifraOpis mapToSifraOpis(StatusKartice statusKartice) {
+    return new SifraOpis(statusKartice.getSifra(), statusKartice.getOpis());
+  }
 }

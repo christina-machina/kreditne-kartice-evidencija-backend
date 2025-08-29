@@ -42,4 +42,9 @@
           korisnik_id = #{korisnikId}
     WHERE sifra = #{sifra}
   </update>
+
+  <select id="dohvatiSve" resultMap="statusKarticeResultMap">
+    SELECT sk.sifra, sk.opis
+      FROM status_kartice sk
+  </select>
 </mapper>

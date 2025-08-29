@@ -2,9 +2,11 @@ package org.rba.kreditnekartice.evidencije.service.statuskartice;
 
 import static org.rba.kreditnekartice.evidencije.common.Mapper.mapToStatusKartice;
 
+import org.rba.kreditnekartice.evidencije.common.Mapper;
 import org.rba.kreditnekartice.evidencije.model.StatusKartice;
 import org.rba.kreditnekartice.evidencije.model.StatusKarticeDogadaj;
 import org.rba.kreditnekartice.evidencije.repository.StatusKarticeRepository;
+import org.rba.kreditnekartice.evidencije.response.StatusKarticeResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -61,5 +63,12 @@ public class StatusKarticeServiceImpl implements StatusKarticeService {
     mapToStatusKartice(dogadaj, postojeci);
     statusKarticeRepository.promjeni(postojeci);
     log.info("Promijenjen status kartice s id: {}", postojeci.getId());
+  }
+
+  @Override
+  public StatusKarticeResponse dohvatiIzbornik() {
+    var statusiKartice = statusKarticeRepository.dohvatiSve();
+    var izbornik = statusiKartice.stream().map(Mapper::mapToSifraOpis).toList();
+    return new StatusKarticeResponse(izbornik);
   }
 }
