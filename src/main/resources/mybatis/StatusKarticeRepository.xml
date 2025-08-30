@@ -21,8 +21,8 @@
 
   <select id="dohvatiZaSifru" resultMap="statusKarticeResultMap">
     SELECT sk.id
-    FROM status_kartice sk
-    WHERE sk.sifra = #{sifra}
+      FROM status_kartice sk
+     WHERE sk.sifra = #{sifra}
   </select>
 
   <insert id="kreiraj">
@@ -37,10 +37,10 @@
 
   <update id="promijeni">
     UPDATE status_kartice
-      SET opis = #{opis},
-          vrijeme_promjene = #{vrijemePromjene},
-          korisnik_id = #{korisnikId}
-    WHERE sifra = #{sifra}
+       SET opis = #{opis},
+           vrijeme_promjene = #{vrijemePromjene},
+           korisnik_id = #{korisnikId}
+     WHERE sifra = #{sifra}
   </update>
 
   <select id="dohvatiSve" resultMap="statusKarticeResultMap">

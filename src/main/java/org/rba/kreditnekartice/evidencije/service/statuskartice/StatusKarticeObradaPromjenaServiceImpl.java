@@ -43,7 +43,7 @@ public class StatusKarticeObradaPromjenaServiceImpl implements StatusKarticeObra
   }
 
   private void obradiPostojeciStatusKartice(StatusKarticeDogadaj dogadaj) {
-    statusKarticeService.promjeni(dogadaj);
+    statusKarticeService.promijeni(dogadaj);
   }
 
   private void obradiNoviStatusKartice(StatusKarticeDogadaj dogadaj) {

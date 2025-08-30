@@ -26,7 +26,6 @@ public class StatusKarticeServiceImpl implements StatusKarticeService {
     if (id == null) {
       throw new IllegalArgumentException("Id statusa kartice je NULL. ");
     }
-
     return statusKarticeRepository.dohvati(id);
   }
 
@@ -43,13 +42,14 @@ public class StatusKarticeServiceImpl implements StatusKarticeService {
     if (dogadaj == null) {
       throw new IllegalArgumentException("Nema događaja za kreiranje.");
     }
+
     var statusKartice = mapToStatusKartice(dogadaj);
     statusKarticeRepository.kreiraj(statusKartice);
     log.info("Kriran novi status kartice s id: {}", statusKartice.getId());
   }
 
   @Override
-  public void promjeni(StatusKarticeDogadaj dogadaj) {
+  public void promijeni(StatusKarticeDogadaj dogadaj) {
     if (dogadaj == null) {
       throw new IllegalArgumentException("Nema događaja za promjenu.");
     }

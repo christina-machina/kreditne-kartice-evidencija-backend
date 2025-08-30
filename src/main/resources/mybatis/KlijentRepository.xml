@@ -3,7 +3,7 @@
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="org.rba.kreditnekartice.evidencije.repository.KlijentRepository">
   <resultMap id="klijentResultMap" type="org.rba.kreditnekartice.evidencije.model.Klijent">
-    <id property="id"                      column="id"/>
+    <id     property="id"                  column="id"/>
     <result property="oib"                 column="oib"/>
     <result property="ime"                 column="ime"/>
     <result property="prezime"             column="prezime"/>

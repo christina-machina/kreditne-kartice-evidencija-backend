@@ -11,7 +11,7 @@ public interface StatusKarticeService {
 
   void kreiraj(StatusKarticeDogadaj dogadaj);
 
-  void promjeni(StatusKarticeDogadaj dogadaj);
+  void promijeni(StatusKarticeDogadaj dogadaj);
 
   StatusKarticeResponse dohvatiIzbornik();
 }
