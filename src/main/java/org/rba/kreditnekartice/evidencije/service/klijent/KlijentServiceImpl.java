@@ -73,9 +73,14 @@ public class KlijentServiceImpl implements KlijentService {
     var statusKartice = statusKarticeService.dohvati(klijent.getStatusKarticeId());
     var klijentResponse = mapToKlijentResponse(klijent, statusKartice);
 
-    var izradaKarticeResponse = izradaKarticeService.posaljiZahtjev(klijentResponse);
-    // ako uspješan odgovor vraća odgovarajuću poruku
-    klijentResponse.getPoruke().add(Poruka.uspjeh(izradaKarticeResponse.message()));
+    try {
+      var izradaKarticeResponse = izradaKarticeService.posaljiZahtjev(klijentResponse);
+      // ako uspješan odgovor vraća odgovarajuću poruku
+      klijentResponse.getPoruke().add(Poruka.uspjeh(izradaKarticeResponse.message()));
+    } catch (Exception e) {
+      // hvatanje iznimke jer servis ne radi pa da bi se moglo nesto prikazati na frontendu
+      log.error("Greška prilikom izdavanja kartice", e);
+    }
 
     return klijentResponse;
   }
