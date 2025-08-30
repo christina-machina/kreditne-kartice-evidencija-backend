@@ -1,6 +1,7 @@
 package org.rba.kreditnekartice.evidencije.service.izradakartice;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.Objects;
 import org.rba.kreditnekartice.evidencije.config.AppProperties;
 import org.rba.kreditnekartice.evidencije.request.IzradaKarticeRequest;
 import org.rba.kreditnekartice.evidencije.response.GreskaResponse;
@@ -27,7 +28,7 @@ public class IzradaKarticeServiceServiceImpl implements IzradaKarticeService {
     this.appProperties = appProperties;
   }
 
-  public IzradaKarticeResponse posaljiZahtjev(KlijentResponse klijent) {
+  public String posaljiZahtjev(KlijentResponse klijent) {
     IzradaKarticeRequest request =
         new IzradaKarticeRequest(
             klijent.getIme(),
@@ -39,17 +40,17 @@ public class IzradaKarticeServiceServiceImpl implements IzradaKarticeService {
 
     try {
       var response = restTemplate.postForEntity(url, request, IzradaKarticeResponse.class);
-      return response.getBody();
+      return Objects.requireNonNull(response.getBody()).message();
     } catch (HttpClientErrorException | HttpServerErrorException e) {
       String responseBody = e.getResponseBodyAsString();
       try {
         ObjectMapper mapper = new ObjectMapper();
-        GreskaResponse errorResponse = mapper.readValue(responseBody, GreskaResponse.class);
+        GreskaResponse greskaResponse = mapper.readValue(responseBody, GreskaResponse.class);
         log.error(
             "Greška prilikom izrade kartice: {} - {}",
-            errorResponse.code(),
-            errorResponse.description());
-        return null;
+            greskaResponse.code(),
+            greskaResponse.description());
+        return greskaResponse.description();
       } catch (Exception ex) {
         log.error("Neuspjelo parsiranje greške: {}", responseBody, ex);
         throw e;
