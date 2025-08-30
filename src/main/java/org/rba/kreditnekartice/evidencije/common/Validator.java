@@ -42,6 +42,10 @@ public class Validator {
       poruke.add(Poruka.greska(VrstaPoruke.PODATAK_OBAVEZAN.getOpis(), OIB));
     }
 
+    if (!ObjectUtils.isEmpty(oib) && !oib.matches("\\d+")) {
+      poruke.add(Poruka.greska(VrstaPoruke.FORMALNO_NEISPRAVAN_PODATAK.getOpis(), OIB));
+    }
+
     if (!ObjectUtils.isEmpty(oib) && oib.length() != 11) {
       poruke.add(Poruka.greska(VrstaPoruke.NEISPRAVNA_DULJINA_OIB.getOpis(), OIB));
     }

@@ -7,7 +7,8 @@ public enum VrstaPoruke {
   NEMA_REZULTATA("Nema rezultata za zadane kriterije pretrage"),
   DUPLI_ZAPIS("Postoji klijent s istim OIB-om"),
   BRISANJE_USPJEH("Klijent uspješno obrisan"),
-  NEOCEKIVANA_GRESKA("Neočekivana greška");
+  NEOCEKIVANA_GRESKA("Neočekivana greška"),
+  FORMALNO_NEISPRAVAN_PODATAK("Podatak nije formalno ispravan");
 
   private String opis;
 
